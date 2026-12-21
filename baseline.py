@@ -56,9 +56,9 @@ def create_baseline(password):
     replace_baseline(
         records,
         action="BASELINE UPDATED",
-        details=f"Trusted baseline updated with {len(records)} files."
+        details=f"Trusted baseline updated with {len(records)} files.",
+        admin_password=password
     )
-
     return {
         "success": True,
         "message": "Baseline updated successfully. Previous baseline backed up if available.",

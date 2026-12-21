@@ -386,7 +386,8 @@ if admin_configured:
                 backup_id = backup_options[selected_backup]
 
                 success, message = restore_baseline_backup(
-                    backup_id
+                    backup_id,
+                    admin_password=admin_password
                 )
 
                 if success:

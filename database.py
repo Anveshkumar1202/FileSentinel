@@ -165,9 +165,19 @@ def get_baseline():
         """).fetchall()
 
 
-def clear_baseline():
+def clear_baseline(admin_password=None):
+    if not admin_password or not verify_admin_password(admin_password):
+        return False, "Admin authentication required to clear baseline."
+
     with connect_db() as conn:
         conn.execute("DELETE FROM file_baseline")
+
+        conn.execute("""
+            INSERT INTO baseline_audit (action, details)
+            VALUES (?, ?)
+        """, ("BASELINE CLEARED", "Trusted baseline manually cleared"))
+
+    return True, "Baseline cleared successfully."
 
 
 def get_file_count():
@@ -177,11 +187,13 @@ def get_file_count():
         ).fetchone()[0]
 
 
-def replace_baseline(records, action, details=""):
+def replace_baseline(records, action, details="", admin_password=None):
     """
     Back up the current baseline and replace it atomically.
     Each record is (file_path, sha256_hash).
     """
+    if not admin_password or not verify_admin_password(admin_password):
+      raise PermissionError("Admin authentication required to replace baseline.")
     create_table()
     create_protection_tables()
 
@@ -242,7 +254,9 @@ def get_backup_history():
         """).fetchall()
 
 
-def restore_baseline_backup(snapshot_id):
+def restore_baseline_backup(snapshot_id, admin_password=None):
+    if not admin_password or not verify_admin_password(admin_password):
+        return False, "Admin authentication required to restore baseline."
     create_table()
     create_protection_tables()
 
