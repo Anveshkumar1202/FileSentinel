@@ -88,6 +88,28 @@ streamlit run app.py
 
 The dashboard will open in your browser.
 
+## 🏗️ System Architecture
+
+```mermaid
+flowchart TD
+    A[Monitored Files] --> B[File Monitoring]
+
+    B --> C[Watchdog Event Detection]
+    B --> D[Integrity Scanner]
+
+    C --> E[SHA-256 Hash Engine]
+    D --> E
+
+    F[Baseline Manager] --> E
+    E --> G[(SQLite Database)]
+
+    C --> H[Security Alerts]
+    H --> G
+
+    G --> I[Streamlit Dashboard]
+    I --> J[Reports and CSV Export]
+```
+
 ## 🔍 How It Works
 
 1. FileSentinel scans files inside the monitored directory.
