@@ -1,0 +1,19 @@
+FileSentinel - File Integrity Monitoring System
+
+Project: Cybersecurity SIP
+Purpose: Monitoring file integrity
+
+This file is created for security testing.
+The system will calculate its SHA-256 hash.
+Original content is considered trusted.
+
+Status: FileSentinel - File Integrity Monitoring System
+
+Project: Cybersecurity SIP
+Purpose: Monitoring file integrity
+
+This file is created for security testing.
+The system will calculate its SHA-256 hash.
+Original content is considered trusted.
+
+Status: safe

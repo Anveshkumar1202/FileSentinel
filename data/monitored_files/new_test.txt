@@ -1,0 +1,4 @@
+FileSentinel New File Test
+
+This is a newly created file.
+It is not included in the trusted baseline.
