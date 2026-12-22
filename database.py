@@ -344,6 +344,14 @@ def get_events():
             FROM security_events
             ORDER BY id DESC
         """).fetchall()
+    
+def clear_events():
+    create_event_table()
+
+    with connect_db() as conn:
+        conn.execute("DELETE FROM security_events")
+
+    return True, "All security events cleared successfully."    
 
 
 if __name__ == "__main__":
