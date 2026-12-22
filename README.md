@@ -45,6 +45,11 @@ Built as a Skill Internship Program (SIP) cybersecurity project and developed fu
 | hashlib / SHA-256 | File integrity verification |
 | Pandas | Data processing and report generation |
 
+## 📄 License
+
+This project is licensed under the MIT License.
+See the [LICENSE](LICENSE) file for details.
+
 ## 📂 Project Structure
 
 ```text
